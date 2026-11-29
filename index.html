@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R3AL1TY SUCKS</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Anton&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+      color: #09090b;
+      font-family: 'Anton', Impact, sans-serif;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+    }
+
+    /* Aesthetic Image Overlays — multiply makes white backgrounds vanish */
+    .overlay-img {
+      position: fixed;
+      pointer-events: none;
+      user-select: none;
+      mix-blend-mode: multiply;
+    }
+
+    /* Top Row */
+    .falling {
+      top: 6%;
+      left: 6%;
+      width: clamp(100px, 13vw, 160px);
+      opacity: 0.9;
+      z-index: 2;
+      filter: contrast(1.4) brightness(1.08);
+      animation: floatFalling 6s ease-in-out infinite;
+    }
+
+    .crown {
+      top: 9%;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: clamp(135px, 18vw, 220px);
+      opacity: 0.85;
+      z-index: 2;
+    }
+
+    .fang-star {
+      top: 6%;
+      right: 6%;
+      width: clamp(95px, 12vw, 150px);
+      opacity: 0.9;
+      z-index: 2;
+      transform: rotate(12deg);
+      animation: floatSlow 5.5s ease-in-out 0.8s infinite;
+    }
+
+    /* Middle Sides */
+    .wing {
+      top: 34%;
+      left: 4%;
+      width: clamp(145px, 20vw, 250px);
+      opacity: 0.88;
+      z-index: 1;
+      transform: rotate(-10deg);
+      animation: floatSlow 6.5s ease-in-out 0.4s infinite;
+    }
+
+    .still-here {
+      top: 24%;
+      right: 16%;
+      width: clamp(95px, 13vw, 155px);
+      opacity: 0.82;
+      z-index: 2;
+      transform: rotate(5deg);
+    }
+
+    .scorpion {
+      top: 38%;
+      right: 5%;
+      width: clamp(130px, 17vw, 215px);
+      opacity: 0.9;
+      z-index: 2;
+      transform: rotate(-8deg);
+      animation: floatSlow 6s ease-in-out 1.2s infinite;
+    }
+
+    .exclamation {
+      top: 34%;
+      left: 25%;
+      width: clamp(55px, 7vw, 90px);
+      opacity: 0.85;
+      z-index: 2;
+      filter: contrast(1.5) brightness(1.1);
+      transform: rotate(-12deg);
+    }
+
+    /* Bottom Row */
+    .angel-text {
+      bottom: 7%;
+      left: 6%;
+      width: clamp(130px, 18vw, 215px);
+      opacity: 0.85;
+      z-index: 2;
+      transform: rotate(-5deg);
+    }
+
+    .rose {
+      bottom: 8%;
+      left: 33%;
+      width: clamp(95px, 12vw, 150px);
+      opacity: 0.88;
+      z-index: 2;
+      animation: floatSlow 5.8s ease-in-out 0.6s infinite;
+    }
+
+    .question-marks {
+      bottom: 10%;
+      right: 24%;
+      width: clamp(65px, 8.5vw, 105px);
+      opacity: 0.85;
+      z-index: 2;
+      transform: rotate(-8deg);
+    }
+
+    .eyes {
+      bottom: 7%;
+      right: 6%;
+      width: clamp(100px, 13vw, 160px);
+      opacity: 0.85;
+      z-index: 2;
+      animation: floatSlow 5.5s ease-in-out 1.4s infinite;
+    }
+
+    /* Scattered "v1le" text in thinner, tall Bebas Neue */
+    .vile-tag {
+      position: fixed;
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      color: #09090b;
+      opacity: 1;
+      z-index: 2;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .vile-1 {
+      top: 10%;
+      left: 27%;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      transform: scaleX(0.72) scaleY(1.32) rotate(-6deg);
+    }
+
+    .vile-2 {
+      top: 12%;
+      right: 28%;
+      font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+      transform: scaleX(0.72) scaleY(1.32) rotate(8deg);
+    }
+
+    .vile-3 {
+      top: 62%;
+      left: 22%;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      transform: scaleX(0.72) scaleY(1.32) rotate(5deg);
+    }
+
+    .vile-4 {
+      bottom: 24%;
+      right: 17%;
+      font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+      transform: scaleX(0.72) scaleY(1.32) rotate(-9deg);
+    }
+
+    .vile-5 {
+      bottom: 9%;
+      left: 52%;
+      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+      transform: translateX(-50%) scaleX(0.72) scaleY(1.32) rotate(3deg);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes floatFalling {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(11px) rotate(-4deg); }
+    }
+
+    /* Main Anton title — bigger & tightly squished */
+    .title {
+      position: relative;
+      z-index: 3;
+      margin-top: -50px;
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: clamp(4.8rem, 13.5vw, 8.8rem);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      text-align: center;
+      padding: 0 20px;
+      color: #09090b;
+      display: inline-block;
+      transform: scaleX(0.58) scaleY(1.42);
+      text-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scaleX(0.58) scaleY(1.35); }
+      to { opacity: 1; transform: scaleX(0.58) scaleY(1.42); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Previous Images -->
+  <img src="falling.jpeg" alt="" class="overlay-img falling" />
+  <img src="fang-star.jpeg" alt="" class="overlay-img fang-star" />
+  <img src="question.jpeg" alt="" class="overlay-img question-marks" />
+  <img src="eyes.jpeg" alt="" class="overlay-img eyes" />
+  <img src="still-here.jpeg" alt="" class="overlay-img still-here" />
+  <img src="angel.jpeg" alt="" class="overlay-img angel-text" />
+
+  <!-- New Images -->
+  <img src="exclamation.jpeg" alt="" class="overlay-img exclamation" />
+  <img src="scorpion.jpeg" alt="" class="overlay-img scorpion" />
+  <img src="wing.jpeg" alt="" class="overlay-img wing" />
+  <img src="crown.jpeg" alt="" class="overlay-img crown" />
+  <img src="rose.jpeg" alt="" class="overlay-img rose" />
+
+  <!-- Spread-across "v1le" text in thinner, squished Bebas Neue -->
+  <span class="vile-tag vile-1">v1le</span>
+  <span class="vile-tag vile-2">v1le</span>
+  <span class="vile-tag vile-3">v1le</span>
+  <span class="vile-tag vile-4">v1le</span>
+  <span class="vile-tag vile-5">v1le</span>
+
+  <h1 class="title">R3AL1TY SUCKS</h1>
+</body>
+</html>
